@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Contact Us | Wheels on Fire</title>
+</head>
+
+<body>
+
+    <div class="avoid_footer">
+
+        <header>
+            <img
+                src="companybanner.png"
+                class="company-banner"
+                alt="Wheels on Fire company banner"
+            >
+        </header>
+
+        <nav aria-label="Main navigation">
+
+            <button
+                class="logo-button"
+                onclick="window.location.href='index.html'"
+                aria-label="Go to homepage"
+            >
+                <img
+                    src="clients_logo.png"
+                    alt=""
+                    width="90"
+                    height="64"
+                >
+            </button>
+
+            <div class="dropdown">
+                <button
+                    class="dropbtn"
+                    type="button"
+                    onclick="toggleDropdown()"
+                    aria-expanded="false"
+                    aria-controls="menuDropdown"
+                >
+                    Menu
+                </button>
+
+                <div class="dropdown-content" id="menuDropdown">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Me</a>
+                    <a href="contact.html">Contact Us</a>
+                </div>
+            </div>
+
+            
+        </nav>
+
+        <main class="contact-main">
+
+            <h1 class="contact-heading">
+                Contact Wheels on Fire
+            </h1>
+
+            <p class="contact-intro">
+                Have a question or need help?
+                Fill in the form below and get in touch with us!
+            </p>
+
+            
+<form class="contact-form" id="contactForm" novalidate>
+
+    <div class="form-group">
+        <label for="firstName">First Name</label>
+        <input
+            type="text"
+            id="firstName"
+            name="firstName"
+            placeholder="Enter your first name"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="lastName">Last Name</label>
+        <input
+            type="text"
+            id="lastName"
+            name="lastName"
+            placeholder="Enter your last name"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email address"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="reason">Reason for Inquiry</label>
+        <select id="reason" name="reason" required>
+            <option value="">Select a reason</option>
+            <option value="general">General</option>
+            <option value="feedback">Feedback</option>
+            <option value="technical-support">Technical Support</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea
+            id="message"
+            name="message"
+            rows="6"
+            placeholder="Write your message here..."
+            required
+        ></textarea>
+    </div>
+
+    <button type="submit" class="submit-button">
+        Submit Form
+    </button>
+
+    <p id="formMessage" aria-live="polite"></p>
+
+</form>
+
+
+        </main>
+
+    </div>
+
+    
+<footer>
+    <p>
+        Contact us at
+        <a href="mailto:info@wheelsonfire.ltd">
+            info@wheelsonfire.ltd
+        </a>
+    </p>
+
+    <p class="social-links">
+        <a href="https://facebook.com">Facebook</a>
+        <a href="https://twitter.com">Twitter</a>
+        <a href="https://instagram.com">Instagram</a>
+    </p>
+
+    <p>Designed by Webloom</p>
+
+    <p>&copy; 2026 Wheelsonfire.ltd. All rights reserved.</p>
+</footer>
+
+
+    <script>
+        function toggleDropdown() {
+            const menu = document.getElementById("menuDropdown");
+            const button = document.querySelector(".dropbtn");
+
+            const isOpen = menu.classList.toggle("show");
+            button.setAttribute("aria-expanded", isOpen);
+        }
+
+        document.addEventListener("click", function(event) {
+            const dropdown = document.querySelector(".dropdown");
+
+            if (!dropdown.contains(event.target)) {
+                document.getElementById("menuDropdown")
+                    .classList.remove("show");
+
+                document.querySelector(".dropbtn")
+                    .setAttribute("aria-expanded", "false");
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                document.getElementById("menuDropdown")
+                    .classList.remove("show");
+
+                document.querySelector(".dropbtn")
+                    .setAttribute("aria-expanded", "false");
+            }
+        });
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const firstName = document.getElementById("firstName");
+    const lastName = document.getElementById("lastName");
+    const email = document.getElementById("email");
+    const reason = document.getElementById("reason");
+    const message = document.getElementById("message");
+    const formMessage = document.getElementById("formMessage");
+
+    // Clear previous validation messages
+    firstName.setCustomValidity("");
+    lastName.setCustomValidity("");
+    email.setCustomValidity("");
+    reason.setCustomValidity("");
+    message.setCustomValidity("");
+
+    // JavaScript validation for first name
+    const namePattern = /^[A-Za-zÀ-ÿ\s'-]+$/;
+
+    if (!namePattern.test(firstName.value.trim()) ||
+        firstName.value.trim().length < 2) {
+        firstName.setCustomValidity(
+            "Please enter a valid first name."
+        );
+    }
+
+    // JavaScript validation for last name
+    if (!namePattern.test(lastName.value.trim()) ||
+        lastName.value.trim().length < 2) {
+        lastName.setCustomValidity(
+            "Please enter a valid last name."
+        );
+    }
+
+    // Check email address
+    if (email.value.trim() === "") {
+        email.setCustomValidity("Please enter your email address.");
+    } else if (email.validity.typeMismatch) {
+        email.setCustomValidity(
+            "Please enter a valid email address."
+        );
+    }
+
+    // Check that a reason has been selected
+    if (reason.value === "") {
+        reason.setCustomValidity(
+            "Please select a reason for your inquiry."
+        );
+    }
+
+    // Check that the message is long enough
+    if (message.value.trim().length < 10) {
+        message.setCustomValidity(
+            "Your message must contain at least 10 characters."
+        );
+    }
+
+    // Display validation errors
+    if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        formMessage.textContent =
+            "Please correct the errors in the form.";
+        formMessage.style.color = "#b70202";
+        return;
+    }
+
+    // All fields have passed validation
+    formMessage.textContent =
+        "Your form has passed validation!";
+    formMessage.style.color = "green";
+
+});
+
+    </script>
+    
+</body>
+</html>
